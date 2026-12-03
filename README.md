@@ -74,7 +74,7 @@ For all options, type `dect mac <command> -h` in the terminal or see [`vs_comman
 
 The PPK2 recordings are **not stored in this repository**. Each CSV file is 120–330 MB (about 7 GB in total), and GitHub does not accept files larger than 100 MB.
 
-Download link: **[add the link here]**
+Download link: **[PPK2 measurement data (v1.0-data)](https://github.com/ozceren/dect-nr-power-measurement/releases/tag/v1.0-data)**
 
 The files follow this naming pattern:
 
