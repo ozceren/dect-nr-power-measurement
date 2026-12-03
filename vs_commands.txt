@@ -1,0 +1,435 @@
+
+desh:~$ 
+DESH version:       v3.4.0-99553055607b
+DESH build id:      custom
+DESH build variant: dev
+DECT modem initialized:
+  current temperature:       27C
+desh:~$ 
+Modem capabilities:
+  DECT NR+ version: 1
+  DECT NR+ variant count: 1
+    rx_spatial_streams[0]:     1
+    rx_tx_diversity[0]:        1
+    mcs_max[0]:                4
+    harq_soft_buf_size[0]:     25344
+    harq_process_count_max[0]: 8
+    harq_feedback_delay[0]:    2
+    mu[0]:                     1
+    beta[0]:                   1
+DECT modem latency info:
+ Radio mode specific latencies:
+  Radio mode: Low latency
+    scheduled_operation_transition: 25920
+    scheduled_operation_startup: 0
+    radio mode transition delay to Low latency: 6912
+    radio mode transition delay to Low latency with standby: 6912
+    radio mode transition delay to LBT disabled, with standby: 34905
+  Radio mode: Low latency with standby
+    scheduled_operation_transition: 25920
+    scheduled_operation_startup: 87782
+    radio mode transition delay to Low latency: 45273
+    radio mode transition delay to Low latency with standby: 6912
+    radio mode transition delay to LBT disabled, with standby: 21427
+  Radio mode: LBT disabled, with standby
+    scheduled_operation_transition: 26956
+    scheduled_operation_startup: 42854
+    radio mode transition delay to Low latency: 45273
+    radio mode transition delay to Low latency with standby: 41472
+    radio mode transition delay to LBT disabled, with standby: 21427
+ Operation latencies:
+  RX:
+   idle_to_active: 22118
+   active_to_idle_rssi: 13132
+   active_to_idle_rx: 12441
+   stop_to_rf_off: 14169
+  TX:
+   idle_to_active: 29030
+   active_to_idle: 7603
+ Modem radio configuration durations:
+  DECT PHY initialization duration: 2764800
+  DECT PHY deinitialization duration: 62208
+  DECT PHY configuration duration: 7119360
+  DECT PHY activation duration: 2972160
+  DECT PHY deactivation duration: 58752
+DECT modem band info:
+  Band number:      1
+  Band group index: 0
+  Min carrier:      1657
+  Max carrier:      1677
+  Power class:      2
+    Max power:      21dBm
+  RX gain:          -4
+
+  Band number:      2
+  Band group index: 0
+  Min carrier:      1680
+  Max carrier:      1700
+  Power class:      2
+    Max power:      21dBm
+  RX gain:          -4
+
+  Band number:      4
+  Band group index: 1
+  Min carrier:      524
+  Max carrier:      552
+  Power class:      3
+    Max power:      19dBm
+  RX gain:          -4
+
+  Band number:      9
+  Band group index: 0
+  Min carrier:      1703
+  Max carrier:      1711
+  Power class:      2
+    Max power:      21dBm
+  RX gain:          -4
+
+  Band number:      22
+  Band group index: 0
+  Min carrier:      1691
+  Max carrier:      1711
+  Power class:      2
+    Max power:      21dBm
+  RX gain:          -4
+
+DECT modem configured to band #1.
+DECT modem activated to radio mode: Low latency.
+desh:~$ dect help
+help: subcommand not found
+dect - Commands for MoSh DECT NR+ Phy.
+Subcommands:
+  activate          : Activate radio.
+                       Usage: dect activate -h
+  deactivate        : De-activate radio.
+                       Usage: dect deactivate
+  mac               : Commands for using sample MAC commands on top of libmodem PHY API.
+  perf              : dect perf command.
+                       Usage: dect perf [options: see: dect perf -h]
+  ping              : dect ping command.
+                       Usage: dect ping [options: see: dect ping -h]
+  radio_mode        : Activate radio.
+                       Usage: dect radio_mode -h
+  rf_tool           : RX/TX tool for helping running of ETSI EN 301 406-2:
+                      sections 4.3 (Conformance requirements for transmitter) and
+                      4.4 (Conformance requirements for receiver).
+                      Usage: dect rf_tool [options: see: dect rf_tool -h]
+  rssi_scan         : Execute RSSI measurement/scan.
+                      Usage: dect rssi_scan [options: see: dect rssi_scan -h]
+  rx                : RX command.
+                       Usage: dect rx [options: see: dect rx -h]
+  sche_list_purge   : Flush items in dect desh scheduler.
+                       Usage: dect sche_list_purge
+  sche_list_status  : Get dect desh scheduler status.
+                       Usage: dect sche_list_status
+  sett              : Set and read common dect settings.
+                       Usage: dect sett -h
+  status            : Print desh dect status.
+                       Usage: dect status
+  time              : Print dect time.
+                       Usage: dect time
+desh:~$ dect perf -h
+Usage: dect perf  [stop] | [<server>|<client> [server_options]|[client_options]
+Note: make sure that accessed channel is free by using "dect rssi_scan" -command.
+
+Options:
+  -c, --client,                  Client role.
+  -s, --server,                  Server role.
+  -t, --duration <int>,          Duration time.
+                                 Default 5 seconds. For continuous server: -1.
+      --channel <int>,           Channel. Default 1665.
+  -e  --rx_exp_rssi_level <int>, Set expected RSSI level on RX (dBm).
+                                 Client side impact on RX for HARQ feedback
+                                 and results.
+                                 Default: from common rx settings.
+      --s_tx_id <id>,            Target tx id (default: 38).
+      --c_slots <int>,           Count of consecutive slots. Default: 2.
+      --c_gap_slots <int>,       Count of gap slots between operations. Default: 2.
+      --c_gap_subslots <int>,    Instead of slots, count of gap subslots between
+                                 operations.
+                                 Default: as slots (c_gap_slots).
+      --c_tx_pwr <int>,          TX power (dBm),
+                                 [-40,-30,-20,-16,-12,-8,-4,0,4,7,10,13,16,19,21,23].
+                                 See supported max for the used band by using
+                                 "dect status" -command output.
+                                 Default: from common tx settings.
+      --c_tx_mcs <int>,          Set client TX MCS. Default: from common tx settings.
+      --c_tx_lbt_period <cnt>,   Listen Before Talk (LBT) period (symbol count).
+                                 Zero value disables LBT (default).
+                                 Valid range for symbol count: 2-110.
+      --c_tx_lbt_busy_th <dbm>,  LBT busy RSSI threshold (dBm). Valid only when LBT
+                                 is enabled. Default from RSSI busy threshold setting.
+  -d, --debug,                   Print CRC errors. Note: might impact on actual
+                                 perf & timings.
+For HARQ only:
+  -a, --use_harq,                              Use HARQ.
+      --mdm_init_harq_process_count <int>,     Count of HARQ RX processes for
+                                               modem init [1,2,4,8].
+                                               Default from common settings.
+      --mdm_init_harq_expiry_time_us <int>,    HARQ RX buffer expiry time,
+                                               in microseconds.
+                                               Maximum supported value: 5000000.
+                                               Default from common settings.
+       Client side TX with HARQ iteration:
+        c_slots - c_harq_feedback_rx_delay_subslots - c_harq_feedback_rx_subslots -
+       c_gap_slots
+
+      --c_harq_feedback_rx_delay_subslots <int>, Client side.
+                                                 A gap between TX and starting RX
+                                                 for HARQ feedback.
+                                                 Default: from common settings.
+      --c_harq_feedback_rx_subslots <int>,       Client side.
+                                                 RX duration (in subslots) for
+                                                 receiving HARQ
+                                                 feedback for the client TX.
+                                                 Default: from common settings.
+      --c_harq_process_nbr_max <int>, HARQ process nbr range to TX headers [0-7].
+                                      Default: 3, i.e range of  0-3.
+                                      Note: can be bigger that
+                                      mdm_init_harq_process_count
+                                      but then all might not fit to server buffers.
+       Server side RX with HARQ iteration:
+        RX data - s_harq_feedback_tx_delay_subslots - HARQ feedback -
+       s_harq_feedback_tx_rx_delay_subslots - RX
+
+      --s_harq_feedback_tx_delay_subslots <int>,    Server side.
+                                                    A gap between RX and starting
+                                                    a TX for providing HARQ
+                                                    feedback if requested by client.
+                                                    Default: from common settings.
+      --s_harq_feedback_tx_rx_delay_subslots <int>, Server side.
+                                                    A gap between HARQ feedback TX
+                                                    end and re-starting a server RX.
+                                                    Default: 4.
+
+desh:~$ dect 
+dect - Commands for MoSh DECT NR+ Phy.
+Subcommands:
+  activate          : Activate radio.
+                       Usage: dect activate -h
+  deactivate        : De-activate radio.
+                       Usage: dect deactivate
+  mac               : Commands for using sample MAC commands on top of libmodem PHY API.
+  perf              : dect perf command.
+                       Usage: dect perf [options: see: dect perf -h]
+  ping              : dect ping command.
+                       Usage: dect ping [options: see: dect ping -h]
+  radio_mode        : Activate radio.
+                       Usage: dect radio_mode -h
+  rf_tool           : RX/TX tool for helping running of ETSI EN 301 406-2:
+                      sections 4.3 (Conformance requirements for transmitter) and
+                      4.4 (Conformance requirements for receiver).
+                      Usage: dect rf_tool [options: see: dect rf_tool -h]
+  rssi_scan         : Execute RSSI measurement/scan.
+                      Usage: dect rssi_scan [options: see: dect rssi_scan -h]
+  rx                : RX command.
+                       Usage: dect rx [options: see: dect rx -h]
+  sche_list_purge   : Flush items in dect desh scheduler.
+                       Usage: dect sche_list_purge
+  sche_list_status  : Get dect desh scheduler status.
+                       Usage: dect sche_list_status
+  sett              : Set and read common dect settings.
+                       Usage: dect sett -h
+  status            : Print desh dect status.
+                       Usage: dect status
+  time              : Print dect time.
+                       Usage: dect time
+desh:~$ dect mac
+mac - Commands for using sample MAC commands on top of libmodem PHY API.
+Subcommands:
+  status        : Usage options: dect mac status
+  beacon_start  : Usage options: dect mac beacon_start -h
+  beacon_stop   : Usage: dect mac beacon_stop
+  beacon_scan   : Usage options: dect mac beacon_scan -h
+  associate     : Usage: dect mac associate -h
+  dissociate    : Usage: dect mac dissociate -h
+  rach_tx       : Usage options: dect mac rach_tx -h
+desh:~$ dect beacon
+beacon: subcommand not found
+dect - Commands for MoSh DECT NR+ Phy.
+Subcommands:
+  activate          : Activate radio.
+                       Usage: dect activate -h
+  deactivate        : De-activate radio.
+                       Usage: dect deactivate
+  mac               : Commands for using sample MAC commands on top of libmodem PHY API.
+  perf              : dect perf command.
+                       Usage: dect perf [options: see: dect perf -h]
+  ping              : dect ping command.
+                       Usage: dect ping [options: see: dect ping -h]
+  radio_mode        : Activate radio.
+                       Usage: dect radio_mode -h
+  rf_tool           : RX/TX tool for helping running of ETSI EN 301 406-2:
+                      sections 4.3 (Conformance requirements for transmitter) and
+                      4.4 (Conformance requirements for receiver).
+                      Usage: dect rf_tool [options: see: dect rf_tool -h]
+  rssi_scan         : Execute RSSI measurement/scan.
+                      Usage: dect rssi_scan [options: see: dect rssi_scan -h]
+  rx                : RX command.
+                       Usage: dect rx [options: see: dect rx -h]
+  sche_list_purge   : Flush items in dect desh scheduler.
+                       Usage: dect sche_list_purge
+  sche_list_status  : Get dect desh scheduler status.
+                       Usage: dect sche_list_status
+  sett              : Set and read common dect settings.
+                       Usage: dect sett -h
+  status            : Print desh dect status.
+                       Usage: dect status
+  time              : Print dect time.
+                       Usage: dect time
+desh:~$ dect mac -h
+mac: wrong parameter count
+mac - Commands for using sample MAC commands on top of libmodem PHY API.
+Subcommands:
+  status        : Usage options: dect mac status
+  beacon_start  : Usage options: dect mac beacon_start -h
+  beacon_stop   : Usage: dect mac beacon_stop
+  beacon_scan   : Usage options: dect mac beacon_scan -h
+  associate     : Usage: dect mac associate -h
+  dissociate    : Usage: dect mac dissociate -h
+  rach_tx       : Usage options: dect mac rach_tx -h
+desh:~$ dect mac beacon_start -h
+Starts a cluster beacon with the configured settings and given parameters.
+
+Usage: dect mac beacon_start [<options>]
+Options:
+  -c <integer>,               Used channel for a beacon.
+                              Ranges: band #1: 1657-1677 (only odd numbers),
+                              band #2 1680-1700, band #4 525-551, band #9 1703-1711,
+                              band #22 1691-1711.
+                              Default: 0, i.e. automatic selection of
+                              free/possible channel on a set band.
+  -p, --tx_pwr <dbm>,         Set beacon broadcast power (dBm), default: -16.
+                              [-40,-30,-20,-16,-12,-8,-4,0,4,7,10,13,16,19,21,23]
+
+desh:~$  beacon_scan   : Usage options: dect mac beacon_scan -h
+beacon_scan: command not found
+desh:~$ dect mac beacon_scan -h
+Usage: dect mac beacon_scan [-c <channel>] [<other_options>]
+Options:
+  -c <integer>,                        Channel nbr to be scanned for a beacon.
+                                       Ranges: band #1: 1657-1677, band #2 1680-1700,
+                                       band #4 525-551, band #9 1703-1711,
+                                       band #22 1691-1711. Zero value: all in a set band.
+                                       Default: 1665.
+  -t, --scan_time <integer>,           Scanning duration in seconds (default: 4 seconds).
+  -e, --rx_exp_rssi_level <integer>,   Set expected RSSI level on a scan RX (dBm).
+                                       Default: 0 (AGC).
+  -D, --clear_nbr_cache,               Clear neighbor storage.
+  -f, --force,                         Use special force to override current items
+                                       in a scheduler so that beacon scans have priority.
+                                       Note: when used, other running items are
+                                       not scheduled to modem.
+Following options only impacts on RSSI measurements during RX:
+  -i <interval_secs>,        RSSI measurement reporting interval in seconds.
+                             Default: 1 seconds, use zero to disable.
+  --free_th <dbm_value>,     Channel access - considered as free:
+                             measured signal level <= <value>.
+                             Set a threshold for RSSI scan free threshold (dBm).
+                             Default from rssi_scan_busy_th
+                             Channel access - considered as possible:
+                             busy_th >= measured signal level > free_th
+  --busy_th <dbm_value>,     Channel access - considered as busy:
+                             measured signal level > <value>.
+                             Set a threshold for RSSI scan busy threshold (dBm).
+                             Default from rssi_scan_free_th
+
+desh:~$ dect mac rach_tx -h
+Usage: dect mac rach_tx [stop] | -d <data> [<options>]
+Options:
+  -d, --data <data_str>,  Data to be sent.
+  -p, --tx_pwr <integer>, TX power (dBm). Default: 0 dBm.
+  -m, --tx_mcs <integer>, TX MCS (integer). Default: 0.
+  -t, --long_rd_id <id>,  Target long rd id. Default: 38.
+  -i, --interval <interval_secs>, Data sending interval in seconds.
+                                  Default: 0, data sent only once.
+  -j, --get_mdm_temp,             Include modem temperature in the payload. The payload
+                                  is encoded in JSON.
+Note: LBT (Listen Before Talk) is enabled as a default for a min period,
+      but the LBT max RSSI threshold can be configured in settings
+      (dect sett --rssi_scan_busy_th <dbm>).
+
+desh:~$ dect sett -h
+Usage: dect sett <options>
+Options:
+  -r, --read,                Read current common settings
+      --reset,               Reset to default common settings
+  -n, --nw_id <#>,           Set network id (32bit)
+  -t, --tx_id <#>,           Set transmitter id (long RD ID)
+  -b, --band_nbr <#>,        Set used band.
+                             Impacted on when a channel is set as zero
+                             (e.g. in rssi_scan).
+                             Default: band #1. Other supported bands are:
+                             2, 4, 9 and 22.
+  -m, --radio_mode <#>,      Enable/Disable activation at start-up.
+                             With radio mode:
+                             1: Low latency (default).
+                             2: Low latency with standby.
+                             3: LBT (Listen Before Talk) disabled, with standby.
+                             4: Disabled and radio not activated at start-up.
+  -d, --sche_delay <usecs>,  Estimated scheduling delay (us).
+RSSI measurement settings:
+      --rssi_scan_time <msecs>,   Channel access: set the time (msec) that is used for
+                                  scanning per channel for RSSI measurements.
+                                  Default: 2 seconds + frame.
+      --rssi_scan_free_th <dbm>,  Channel access - considered as free:
+                                  measured signal level <= <value>.
+                                  Set a threshold for RSSI scan free threshold (dBm).
+      --rssi_scan_busy_th <dbm>,  Channel access - considered as busy:
+                                  measured signal level > <value>.
+                                  Set a threshold for RSSI scan busy threshold (dBm).
+                                  Channel access - considered as possible:
+                                  rssi_scan_busy_th >= measured signal level >
+                                  rssi_scan_free_th
+      --rssi_scan_suitable_percent <int>,  SCAN_SUITABLE as per MAC spec.
+                                           Impact only with subslot count based verdict.
+Common RX settings:
+      --rx_exp_rssi_level,        Set default expected RSSI level on RX (dBm).
+Common TX settings:
+      --tx_pwr <dbm>,             Set default TX power (dBm).
+                                  [-40,-30,-20,-16,-12,-8,-4,0,4,7,10,13,16,19,21,23]
+                                  See supported max for the used band by using
+                                 "dect status" -command output.
+      --tx_mcs <mcs>,             Set default MCS on TX (0-4).
+HARQ parameters in modem init:
+      --mdm_init_harq_process_count <int>,  Count of HARQ RX processes for modem init
+                                            [1,2,4,8]. Default: 4.
+                                            Note: this must match at both ends and
+                                            too big value will cause buffer overflows
+                                            (seen as PDC CRC errors) with higher
+                                            byte amounts (=mcs+slots),
+                                            i.e. the default 4 is too big with MCS4
+                                            in non-optimal environment.
+      --mdm_init_harq_expiry_time_us <int>, HARQ RX buffer expiry time, in microseconds.
+                                            Maximum supported value: 5000000.
+                                            Default: 2500000.
+Following impacted when HARQ feedback requested on a scheduler for TX operation:
+      --sche_harq_feedback_rx_delay_subslots <int>, Gap (in subslots) between our TX end
+                                                    and starting of a RX for HARQ
+                                                    feedback. Default: 4.
+      --sche_harq_feedback_rx_subslots <int>, RX duration (in subslots) for receiving
+                                              HARQ feedback for our TX.
+                                              Default: 18.
+Common settings for RX side for HARQ operation, e.g. sending HARQ feedback:
+      --sche_harq_feedback_tx_delay_subslots <int>, Gap between data RX and
+                                                    starting a TX for providing
+                                                    HARQ feedback if requested by
+                                                    client.
+                                                    Default: 4 (subslots).
+Following only for certification purposes - set to modem after a bootup:
+      Note: changing all of these requires a reboot.
+      --tx_cw_ctrl_on                Enable Continuous Wave (CW) TX.
+      --tx_cw_ctrl_off               Disable Continuous Wave (CW) TX. Default.
+      --tx_cw_ctrl_channel <int>,    Channel/carrier for the CW TX.
+                                     Default: 1665.
+      --tx_cw_ctrl_pwr_dbm <int>,    TX power for CW TX.
+                                     Default: as with --tx_pwr.
+       --tx_stf_cover_seq_on,        Enable STF cover sequence on TX. Default.
+       --tx_stf_cover_seq_off,       Disable STF cover sequence on TX.
+       --rx_stf_cover_seq_on,        Enable STF cover sequence on RX. Default.
+       --rx_stf_cover_seq_off,       Disable STF cover sequence on RX.
+       --nw_id_valid_on,             Default. Network id validation enabled.
+       --nw_id_valid_off,            Allow network id without validation.
+                                     Might be needed for RX op to match tester vectors.
+
+desh:~$ 
