@@ -2,7 +2,7 @@
 
 This project measures how the **beacon period** affects the power consumption of DECT NR+ devices. Two nRF9151 DKs are used: a **master (FT)** that sends beacons and a **slave (PT)** that scans for them. Each board is powered and measured by its own **Power Profiler Kit II (PPK2)**. A short pulse from the master marks the same moment in both recordings, so they can be put on a common time axis.
 
-The full setup (flashing, wiring, PPK2 settings) is explained step by step in [`docs/GUIDE.docx`](docs/GUIDE.docx).
+The full setup (flashing, wiring, PPK2 settings) is explained step by step in [`docs/GUIDE.pdf`](docs/GUIDE.pdf).
 
 ## Contents
 
@@ -17,7 +17,7 @@ The full setup (flashing, wiring, PPK2 settings) is explained step by step in [`
 │   ├── 8000ms_beacon_period/   Same layout
 │   ├── 16000ms_beacon_period/  Same layout
 │   └── final_results/          Cumulative charge analysis and final figures
-├── docs/GUIDE.docx             User guide
+├── docs/GUIDE.pdf              User guide
 ├── vs_commands.txt             dect_shell commands used in this project
 └── requirements.txt            Python packages
 ```
